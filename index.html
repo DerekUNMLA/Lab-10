@@ -1,0 +1,652 @@
+<!DOCTYPE html><html lang="en"><head><meta name="x-poe-datastore-behavior" content="local_only"><meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' 'unsafe-eval' data: blob: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://code.jquery.com https://unpkg.com https://d3js.org https://threejs.org https://cdn.plot.ly https://stackpath.bootstrapcdn.com https://maps.googleapis.com https://cdn.tailwindcss.com https://ajax.googleapis.com https://kit.fontawesome.com https://cdn.datatables.net https://maxcdn.bootstrapcdn.com https://code.highcharts.com https://tako-static-assets-production.s3.amazonaws.com https://www.youtube.com https://fonts.googleapis.com https://fonts.gstatic.com https://pfst.cf2.poecdn.net https://puc.poecdn.net https://i.imgur.com https://wikimedia.org https://*.icons8.com https://*.giphy.com https://picsum.photos https://images.unsplash.com; frame-src 'self' https://www.youtube.com https://trytako.com; child-src 'self'; manifest-src 'self'; worker-src 'self'; upgrade-insecure-requests; block-all-mixed-content;">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 10 – Cat &amp; Human Genetics • Tutorial + Practice Quiz + Pre‑Lab</title>
+  <meta name="description" content="Biology 1140L • UNM‑LA • Lab 10 Cat &amp; Human Genetics Tutorial + Practice Quiz + Pre‑Lab">
+  <style>
+    :root{
+      --bg:#0f172a;
+      --panel:#111827;
+      --text:#e5e7eb;
+      --muted:#a1a1aa;
+      --accent:#22d3ee;
+      --accent-2:#60a5fa;
+      --ok:#34d399;
+      --warn:#f59e0b;
+      --err:#f87171;
+      --card:#111827cc;
+      --border:#1f2937;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,"Helvetica Neue",Arial;
+      background:
+        radial-gradient(1200px 600px at 120% -10%, #1e293b 0%, transparent 60%),
+        radial-gradient(900px 500px at -20% 20%, #0ea5e9 0%, transparent 55%),
+        radial-gradient(700px 400px at 110% 120%, #4f46e5 0%, transparent 45%),
+        linear-gradient(180deg, #020617, #0b1020 40%, #0b1120);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+    .wrap{max-width:980px;margin:0 auto;padding:24px 16px 80px;}
+    header.hero{
+      display:flex;gap:16px;align-items:center;justify-content:space-between;
+      padding:16px;border:1px solid var(--border);border-radius:16px;
+      background:linear-gradient(180deg,var(--card),rgba(17,24,39,0.6));
+      backdrop-filter: blur(8px);
+    }
+    .badge{display:inline-block;border:1px solid var(--border);color:var(--muted);padding:4px 10px;border-radius:999px;font-size:12px;letter-spacing:.3px;}
+    h1{font-size:clamp(22px,3.6vw,32px);margin:6px 0 0;}
+    .sub{color:var(--muted);font-size:14px;margin-top:4px;}
+    .progress{display:flex;gap:12px;align-items:center;margin-top:12px;}
+    .bar{flex:1;height:8px;border-radius:999px;background:#0b1220;border:1px solid var(--border);overflow:hidden;}
+    .bar>span{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .35s ease;}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+    button,.btn{
+      appearance:none;border:none;cursor:pointer;color:#001018;
+      background:linear-gradient(90deg,#22d3ee,#60a5fa);
+      padding:10px 14px;border-radius:10px;font-weight:700;
+      transition:transform .06s ease, filter .15s ease;
+    }
+    button.secondary,.btn.secondary{background:transparent;color:var(--text);border:1px solid var(--border);}
+    button:disabled{opacity:.6;cursor:not-allowed}
+    button:active{transform:translateY(1px)}
+    main.panel{margin-top:18px;border:1px solid var(--border);border-radius:16px;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.35));overflow:hidden;}
+    .page{display:none;padding:20px;min-height:220px;}
+    .page.active{display:block;animation:fade .25s ease}
+    @keyframes fade{from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:none}}
+    h2{margin:0 0 8px;font-size:clamp(18px,3.2vw,24px)}
+    h3{margin:8px 0}
+    .nav{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid var(--border);padding:12px;background:linear-gradient(180deg,rgba(1,6,20,0.6),rgba(1,6,20,0.85));}
+    .hint,.tip{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding:8px 12px;background:rgba(34,211,238,0.06);border-radius:8px;margin:10px 0;}
+    ul{margin:8px 0 8px 20px}
+    li{margin:6px 0}
+    .qa,.quiz,.prelab,.cert{margin-top:8px;border:1px solid var(--border);border-radius:12px;padding:12px;background:rgba(17,24,39,0.5);}
+    .q{margin:10px 0}
+    label.option{display:block;border:1px solid var(--border);border-radius:10px;padding:10px;margin:8px 0;background:#0b1220;cursor:pointer;}
+    input[type="radio"]{margin-right:8px}
+    input[type="text"],input[type="date"],textarea,input[type="number"]{
+      width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);
+      background:#0b1220;color:var(--text);
+    }
+    textarea{min-height:88px;resize:vertical}
+    .grid{display:grid;gap:10px;grid-template-columns:repeat(12,1fr);}
+    .col-12{grid-column:span 12}
+    .col-6{grid-column:span 12}
+    @media(min-width:720px){.col-6{grid-column:span 6}}
+    .muted{color:var(--muted)}
+    .small{font-size:13px}
+    .list-tight li{margin:4px 0}
+    .callout{border:1px solid var(--border);background:rgba(96,165,250,0.08);border-left:4px solid var(--accent-2);padding:10px 12px;border-radius:8px;}
+  </style>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.3f7572448765332f3047.js"></script></head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <span class="badge">Lab 10 – Cat &amp; Human Genetics</span>
+        <h1>Biology 1140L • UNM‑LA<br>Tutorial + Practice Quiz + Pre‑Lab</h1>
+        <div class="sub">
+          Learn Mendelian basics, Punnett squares, pedigrees, human traits, ABO/Rh blood types, and codominance. Complete the Practice Quiz, then the Pre‑Lab. After you submit the Pre‑Lab, you can view a certificate showing all your answers. Use Print → Save as PDF to save it.
+        </div>
+        <div class="progress">
+          <div class="bar" aria-label="Progress"><span id="progressFill" style="width:0%"></span></div>
+          <div><span id="progressPct">0</span>%</div>
+        </div>
+        <div class="actions">
+          <button id="startBtn">Start Tutorial</button>
+          <button id="resumeBtn" class="secondary">Resume</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="panel" id="pages">
+      <!-- 0: Welcome -->
+      <section class="page active" data-page="0">
+        <h2>Welcome to Lab 10: Cat &amp; Human Genetics</h2>
+        <div class="grid">
+          <div class="col-6">
+            <h3>What you’ll learn</h3>
+            <ul class="list-tight">
+              <li>Genes, alleles, genotype vs phenotype; homozygous vs heterozygous</li>
+              <li>Monohybrid crosses and pedigrees (dominant vs recessive traits)</li>
+              <li>Cat coat genetics: black/brown, Siamese, hairless, wirehair</li>
+              <li>Human traits: PTC tasting, freckles, widow’s peak, earlobes</li>
+              <li>Non‑Mendelian patterns: incomplete dominance, polygenic traits</li>
+              <li>ABO and Rh blood types; codominance</li>
+            </ul>
+            <div class="tip">Bring your lecture textbook. Page references in the lab handout will help as you go.</div>
+          </div>
+          <div class="col-6">
+            <h3>Skills you’ll practice</h3>
+            <ul class="list-tight">
+              <li>Completing Punnett squares and interpreting genotypic/phenotypic ratios</li>
+              <li>Filling in pedigrees for recessive and dominant traits</li>
+              <li>Class survey data: tallying and calculating trait frequencies</li>
+              <li>Interpreting agglutination to determine ABO/Rh blood type (demo)</li>
+            </ul>
+            <div class="callout small">Key terms: allele, locus, dominant, recessive, codominance, incomplete dominance, polygenic, pedigree, agglutination, antigen, antibody.</div>
+          </div>
+        </div>
+        <div class="nav">
+          <button class="secondary" disabled="">← Back</button>
+          <span class="muted">Get ready</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 1: Mendelian basics -->
+      <section class="page" data-page="1">
+        <h2>1) Mendelian Genetics: The Basics</h2>
+        <p>Genes are heritable factors that can exist as different alleles. A genotype is the allele combination; a phenotype is the observable trait. Dominant alleles mask recessive alleles in heterozygotes. Alleles reside at the same locus on homologous chromosomes.</p>
+        <ul>
+          <li>Homozygous: same alleles (AA or aa)</li>
+          <li>Heterozygous: different alleles (Aa)</li>
+          <li>Monohybrid cross: inheritance of a single trait controlled by two alleles</li>
+        </ul>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 1 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 2: Pedigrees -->
+      <section class="page" data-page="2">
+        <h2>2) Reading Pedigrees</h2>
+        <ul>
+          <li>Circles = females; squares = males; filled = affected</li>
+          <li>Horizontal line = mating; vertical connections = offspring</li>
+          <li>Generations labeled I, II, III...; individuals numbered left to right</li>
+        </ul>
+        <div class="hint">For a mutant recessive trait, all affected individuals are homozygous recessive (dd). For a mutant dominant trait, affected individuals are D_ (DD or Dd).</div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 2 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 3: Cat coat genetics -->
+      <section class="page" data-page="3">
+        <h2>3) Cat Coat Genetics</h2>
+        <ul>
+          <li>Black vs brown: B (black, dominant) vs b (brown, recessive). Mutant recessive bb → chocolate.</li>
+          <li>Full color vs Siamese: C (normal tyrosinase) vs c (temp‑sensitive; Siamese). cc → Siamese pattern.</li>
+          <li>Hairy vs hairless: H (hair, dominant) vs h (hairless, recessive). hh → hairless.</li>
+          <li>American wirehair: W (wirehair, dominant mutant) vs w (normal). W_ → wirehair.</li>
+        </ul>
+        <div class="tip small">When in doubt, start pedigrees by labeling certain homozygous recessive individuals first.</div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 3 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 4: Human traits -->
+      <section class="page" data-page="4">
+        <h2>4) Human Traits: PTC and More</h2>
+        <ul>
+          <li>PTC tasting: TAS2R38 gene; tasters have at least one dominant T allele; ~70% in U.S. are tasters. Multiple alleles exist.</li>
+          <li>Freckles (F), widow’s peak (W), attached earlobes (e) often taught as single‑gene Mendelian examples.</li>
+        </ul>
+        <div class="hint">If your phenotype is dominant but parents’ genotypes are unknown, record genotype as “T_”, “F_”, etc.</div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 4 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 5: Non-Mendelian -->
+      <section class="page" data-page="5">
+        <h2>5) Beyond Simple Dominance</h2>
+        <ul>
+          <li>Incomplete dominance: heterozygote shows intermediate/blended phenotype.</li>
+          <li>Codominance: both alleles expressed fully (e.g., ABO type AB; sickle/normal hemoglobin forms coexist).</li>
+          <li>Polygenic traits: controlled by many genes (e.g., height, skin color).</li>
+        </ul>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 5 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 6: ABO/Rh -->
+      <section class="page" data-page="6">
+        <h2>6) ABO and Rh Blood Types</h2>
+        <ul>
+          <li>Antigens on RBCs: A, B, both (AB), or none (O). Antibodies cause agglutination with foreign antigens.</li>
+          <li>Genotypes: IA and IB are codominant; i is recessive.</li>
+          <li>Type A: IAIA or IAi; Type B: IBIB or IBi; Type AB: IAIB; Type O: ii.</li>
+          <li>Rh: D antigen positive (agglutinates with anti‑D) or negative.</li>
+        </ul>
+        <div class="hint">Agglutination with anti‑A means A antigen present; with anti‑B means B present; with anti‑D means Rh+.</div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 6 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 7: Sickle cell & sex-linked -->
+      <section class="page" data-page="7">
+        <h2>7) Sickle Cell and Sex‑Linked Traits</h2>
+        <ul>
+          <li>Sickle cell: mutation in beta‑globin; polymerization → sickled RBCs; codominance of A and S alleles; pleiotropy of symptoms.</li>
+          <li>Sex‑linkage (X‑linked traits like red‑green color blindness): males are hemizygous; patterns differ by sex.</li>
+        </ul>
+        <div class="tip small">Remember: X never passes father→son; Y always passes father→son.</div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 7 of 10</span>
+          <button class="btn" data-next="">Next →</button>
+        </div>
+      </section>
+
+      <!-- 8: Practice Quiz -->
+      <section class="page" data-page="8">
+        <div class="quiz">
+          <h3>8) Practice Quiz: 10 Questions</h3>
+          <p class="small muted">This is for practice. You can proceed regardless of score.</p>
+          <form id="quizForm">
+            <div class="q">
+              <p>1) A phenotype is best defined as:</p>
+              <label class="option"><input type="radio" name="q1" value="a">The allele combination</label>
+              <label class="option"><input type="radio" name="q1" value="b">The observable trait</label>
+              <label class="option"><input type="radio" name="q1" value="c">A gene locus</label>
+              <label class="option"><input type="radio" name="q1" value="d">A gamete</label>
+            </div>
+            <div class="q">
+              <p>2) In a pedigree for a mutant recessive trait, all affected individuals have genotype:</p>
+              <label class="option"><input type="radio" name="q2" value="a">DD</label>
+              <label class="option"><input type="radio" name="q2" value="b">Dd</label>
+              <label class="option"><input type="radio" name="q2" value="c">dd</label>
+              <label class="option"><input type="radio" name="q2" value="d">D_</label>
+            </div>
+            <div class="q">
+              <p>3) A Siamese cat phenotype results from:</p>
+              <label class="option"><input type="radio" name="q3" value="a">CC genotype</label>
+              <label class="option"><input type="radio" name="q3" value="b">cc genotype (temperature‑sensitive tyrosinase)</label>
+              <label class="option"><input type="radio" name="q3" value="c">C_ genotype at high temperature only</label>
+              <label class="option"><input type="radio" name="q3" value="d">Wirehair allele</label>
+            </div>
+            <div class="q">
+              <p>4) For ABO blood types, which pairing is codominant?</p>
+              <label class="option"><input type="radio" name="q4" value="a">IA and i</label>
+              <label class="option"><input type="radio" name="q4" value="b">IA and IB</label>
+              <label class="option"><input type="radio" name="q4" value="c">IB and i</label>
+              <label class="option"><input type="radio" name="q4" value="d">i and i</label>
+            </div>
+            <div class="q">
+              <p>5) The genotype(s) possible for blood type B are:</p>
+              <label class="option"><input type="radio" name="q5" value="a">IBIB or IBi</label>
+              <label class="option"><input type="radio" name="q5" value="b">IAIA or IAi</label>
+              <label class="option"><input type="radio" name="q5" value="c">IAIB only</label>
+              <label class="option"><input type="radio" name="q5" value="d">ii only</label>
+            </div>
+            <div class="q">
+              <p>6) Sickle cell disease primarily involves a mutation in:</p>
+              <label class="option"><input type="radio" name="q6" value="a">Alpha‑globin</label>
+              <label class="option"><input type="radio" name="q6" value="b">Beta‑globin</label>
+              <label class="option"><input type="radio" name="q6" value="c">Myosin</label>
+              <label class="option"><input type="radio" name="q6" value="d">Actin</label>
+            </div>
+            <div class="q">
+              <p>7) Incomplete dominance is when:</p>
+              <label class="option"><input type="radio" name="q7" value="a">Both alleles are fully expressed</label>
+              <label class="option"><input type="radio" name="q7" value="b">Heterozygote shows a blended phenotype</label>
+              <label class="option"><input type="radio" name="q7" value="c">One allele masks the other</label>
+              <label class="option"><input type="radio" name="q7" value="d">There is only one allele</label>
+            </div>
+            <div class="q">
+              <p>8) Polygenic inheritance refers to:</p>
+              <label class="option"><input type="radio" name="q8" value="a">One gene affecting many traits</label>
+              <label class="option"><input type="radio" name="q8" value="b">Many genes affecting one trait</label>
+              <label class="option"><input type="radio" name="q8" value="c">Two alleles at one locus</label>
+              <label class="option"><input type="radio" name="q8" value="d">A mitochondrial trait</label>
+            </div>
+            <div class="q">
+              <p>9) An X‑linked recessive trait can be passed from:</p>
+              <label class="option"><input type="radio" name="q9" value="a">Father to son</label>
+              <label class="option"><input type="radio" name="q9" value="b">Mother to son</label>
+              <label class="option"><input type="radio" name="q9" value="c">Father to father</label>
+              <label class="option"><input type="radio" name="q9" value="d">Y to X</label>
+            </div>
+            <div class="q">
+              <p>10) In a mutant dominant trait pedigree, affected individuals are typically:</p>
+              <label class="option"><input type="radio" name="q10" value="a">dd</label>
+              <label class="option"><input type="radio" name="q10" value="b">D_ (DD or Dd)</label>
+              <label class="option"><input type="radio" name="q10" value="c">Only DD</label>
+              <label class="option"><input type="radio" name="q10" value="d">Only Dd</label>
+            </div>
+            <div class="actions">
+              <button type="button" id="quizSubmit">Submit Practice Quiz</button>
+              <button type="button" class="secondary" id="quizRetry">Retry</button>
+              <div id="quizScore" class="muted"></div>
+            </div>
+          </form>
+        </div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 8 of 10</span>
+          <button class="btn" id="toPrelab" disabled="">Continue to Pre‑Lab →</button>
+        </div>
+      </section>
+
+      <!-- 9: Pre‑Lab -->
+      <section class="page" data-page="9">
+        <div class="prelab">
+          <h3>9) Pre‑Lab: Cat &amp; Human Genetics</h3>
+          <p class="small muted">Answer all questions. When you click Submit Pre‑Lab, you’ll be able to View Certificate. The certificate shows your name, date, and all answers. No score is shown.</p>
+          <form id="preForm">
+            <div class="grid">
+              <div class="col-6">
+                <label class="small muted">Your Name</label>
+                <input type="text" id="studentName" required="">
+              </div>
+              <div class="col-6">
+                <label class="small muted">Date</label>
+                <input type="date" id="studentDate" required="">
+              </div>
+            </div>
+
+            <!-- Section I: Intro -->
+            <div class="q">
+              <p>1) Define genotype vs phenotype in one sentence each.</p>
+              <textarea name="p1_genopheno" placeholder="Genotype = ...; Phenotype = ..."></textarea>
+            </div>
+
+            <!-- Cat genetics -->
+            <div class="q">
+              <p>2) Black vs brown fur in cats: which allele is dominant, and which genotype yields brown (chocolate)?</p>
+              <label class="option"><input type="radio" name="p2" value="B dominant; bb is brown">B is dominant; bb is brown</label>
+              <label class="option"><input type="radio" name="p2" value="b dominant; BB is brown">b is dominant; BB is brown</label>
+            </div>
+
+            <div class="q">
+              <p>3) Siamese cats result from which genotype at the color locus?</p>
+              <label class="option"><input type="radio" name="p3" value="CC">CC</label>
+              <label class="option"><input type="radio" name="p3" value="Cc">Cc</label>
+              <label class="option"><input type="radio" name="p3" value="cc">cc</label>
+            </div>
+
+            <div class="q">
+              <p>4) Hairless cats typically have which genotype at the hair locus?</p>
+              <label class="option"><input type="radio" name="p4" value="HH">HH</label>
+              <label class="option"><input type="radio" name="p4" value="Hh">Hh</label>
+              <label class="option"><input type="radio" name="p4" value="hh">hh</label>
+            </div>
+
+            <div class="q">
+              <p>5) American wirehair is a dominant mutant. Which genotypes produce wirehair?</p>
+              <label class="option"><input type="radio" name="p5" value="WW or Ww">WW or Ww</label>
+              <label class="option"><input type="radio" name="p5" value="ww only">ww only</label>
+            </div>
+
+            <!-- Human traits -->
+            <div class="q">
+              <p>6) PTC tasting is associated with which gene, and about what fraction of the U.S. population can taste PTC?</p>
+              <input type="text" name="p6_gene" placeholder="Gene name (e.g., TAS2R38)">
+              <input type="text" name="p6_fraction" placeholder="Approx. percent (e.g., ~70%)" style="margin-top:8px">
+            </div>
+
+            <div class="q">
+              <p>7) Fill in likely genotype notation for the three human traits (treat as simple dominant/recessive for this lab):</p>
+              <div class="grid">
+                <div class="col-6">
+                  <label class="small muted">Freckles (mutant)</label>
+                  <input type="text" name="p7_freckles" placeholder="Possible genotype(s), dominance?">
+                </div>
+                <div class="col-6">
+                  <label class="small muted">Widow’s peak (mutant)</label>
+                  <input type="text" name="p7_widow" placeholder="Possible genotype(s), dominance?">
+                </div>
+                <div class="col-12">
+                  <label class="small muted">Attached earlobes (mutant)</label>
+                  <input type="text" name="p7_ear" placeholder="Possible genotype(s), dominance?">
+                </div>
+              </div>
+            </div>
+
+            <!-- Non-Mendelian -->
+            <div class="q">
+              <p>8) Define incomplete dominance and give a human example.</p>
+              <textarea name="p8_incomplete" placeholder="Definition + example"></textarea>
+            </div>
+
+            <div class="q">
+              <p>9) Define polygenic inheritance and give a human example.</p>
+              <textarea name="p9_polygenic" placeholder="Definition + example"></textarea>
+            </div>
+
+            <!-- ABO -->
+            <div class="q">
+              <p>10) Which statement is NOT correct about ABO dominance?</p>
+              <label class="option"><input type="radio" name="p10" value="IA dominant to i">IA is dominant to i.</label>
+              <label class="option"><input type="radio" name="p10" value="IB and i are co-dominant (NOT correct)">IB and i are co‑dominant.</label>
+              <label class="option"><input type="radio" name="p10" value="IA and IB are co-dominant">IA and IB are co‑dominant.</label>
+              <label class="option"><input type="radio" name="p10" value="i recessive to IB">i is recessive to IB.</label>
+            </div>
+
+            <div class="q">
+              <p>11) A man with type AB blood and a woman with type O blood could have children of which phenotypes?</p>
+              <label class="option"><input type="radio" name="p11" value="A or B only">A or B only</label>
+              <label class="option"><input type="radio" name="p11" value="AB or O">AB or O</label>
+              <label class="option"><input type="radio" name="p11" value="A, B, AB or O">A, B, AB or O</label>
+            </div>
+
+            <!-- Sickle cell -->
+            <div class="q">
+              <p>12) Sickle cell involves which hemoglobin subunit, and what word describes the multiple effects of this single gene?</p>
+              <label class="option"><input type="radio" name="p12_subunit" value="alpha">Alpha subunit</label>
+              <label class="option"><input type="radio" name="p12_subunit" value="beta">Beta subunit</label>
+              <input type="text" name="p12_effect" placeholder="Term for one gene influencing multiple traits (e.g., ...)" style="margin-top:8px">
+            </div>
+
+            <div class="q">
+              <p>13) Give two symptoms associated with sickle cell disease.</p>
+              <input type="text" name="p13a" placeholder="Symptom A">
+              <input type="text" name="p13b" placeholder="Symptom B" style="margin-top:8px">
+            </div>
+
+            <div class="q">
+              <p>14) Provide genotypes for: (a) sickle cell anemia, (b) normal hemoglobin, (c) sickle cell trait; also give the phenotype for (c).</p>
+              <input type="text" name="p14a" placeholder="(a) genotype (e.g., SS)">
+              <input type="text" name="p14b" placeholder="(b) genotype (e.g., AA)" style="margin-top:8px">
+              <input type="text" name="p14c_geno" placeholder="(c) genotype (e.g., AS)" style="margin-top:8px">
+              <input type="text" name="p14c_pheno" placeholder="(c) phenotype (e.g., carrier; mostly normal, symptoms under stress)" style="margin-top:8px">
+            </div>
+
+            <!-- Sex-linked -->
+            <div class="q">
+              <p>15) In an X‑linked red‑green color blindness cross of a carrier female (X<sup>C</sup>X<sup>c</sup>) and a normal male (X<sup>C</sup>Y):</p>
+              <input type="text" name="p15_males" placeholder="Fraction of male offspring affected?">
+              <input type="text" name="p15_females" placeholder="Fraction of female offspring who are carriers?" style="margin-top:8px">
+            </div>
+
+            <div class="actions">
+              <button type="button" id="preSubmit">Submit Pre‑Lab</button>
+              <button type="button" class="secondary" id="preClear">Clear</button>
+              <button type="button" class="secondary" id="viewCert" disabled="">View Certificate</button>
+              <div id="preMsg" class="muted"></div>
+            </div>
+          </form>
+        </div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 9 of 10</span>
+          <span></span>
+        </div>
+      </section>
+
+      <!-- 10: Certificate -->
+      <section class="page" data-page="10">
+        <div class="cert" id="certBlock">
+          <h2>10) Certificate of Completion – Cat &amp; Human Genetics Pre‑Lab</h2>
+          <p><strong>Name:</strong> <span id="cName">—</span></p>
+          <p><strong>Date:</strong> <span id="cDate">—</span></p>
+          <p><strong>Status:</strong> Completed the Lab 10 Cat &amp; Human Genetics Pre‑Lab and is authorized to begin the lab.</p>
+          <h3>Your Submitted Answers</h3>
+          <ul id="cAnswers" class="list-tight"></ul>
+          <div class="small muted">Right‑click → Print → Save as PDF. Then upload the PDF to Canvas.</div>
+        </div>
+        <div class="nav">
+          <button class="secondary" data-prev="">← Back</button>
+          <span class="muted">Page 10 of 10</span>
+          <button class="btn" id="restart">Restart</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Navigation and progress
+    const pages = Array.from(document.querySelectorAll('.page'));
+    const progressFill = document.getElementById('progressFill');
+    const progressPct = document.getElementById('progressPct');
+    let current = 0;
+
+    function showPage(i){
+      current = Math.max(0, Math.min(i, pages.length-1));
+      pages.forEach(p => p.classList.remove('active'));
+      pages[current].classList.add('active');
+      const pct = Math.round((current/(pages.length-1))*100);
+      progressFill.style.width = pct + '%';
+      progressPct.textContent = pct;
+    }
+
+    document.getElementById('startBtn').addEventListener('click', ()=>showPage(1));
+    document.getElementById('resumeBtn').addEventListener('click', ()=>showPage(current));
+    document.querySelectorAll('[data-next]').forEach(btn=>btn.addEventListener('click', ()=> showPage(current+1)));
+    document.querySelectorAll('[data-prev]').forEach(btn=>btn.addEventListener('click', ()=> showPage(current-1)));
+    document.getElementById('restart').addEventListener('click', ()=> showPage(0));
+    document.addEventListener('keydown', e=>{
+      if(e.key==='ArrowRight') showPage(current+1);
+      if(e.key==='ArrowLeft') showPage(current-1);
+    });
+
+    // Practice Quiz
+    const quizKey = { q1:'b', q2:'c', q3:'b', q4:'b', q5:'a', q6:'b', q7:'b', q8:'b', q9:'b', q10:'b' };
+    const quizForm = document.getElementById('quizForm');
+    const quizSubmit = document.getElementById('quizSubmit');
+    const quizRetry = document.getElementById('quizRetry');
+    const quizScore = document.getElementById('quizScore');
+    const toPrelab = document.getElementById('toPrelab');
+
+    quizSubmit.addEventListener('click', ()=>{
+      let correct = 0;
+      const fd = new FormData(quizForm);
+      Object.keys(quizKey).forEach(k => { if(fd.get(k) === quizKey[k]) correct++; });
+      const pct = Math.round((correct/10)*100);
+      quizScore.textContent = `${correct}/10 correct (${pct}%).`;
+      toPrelab.disabled = false;
+      toPrelab.onclick = () => showPage(9);
+    });
+
+    quizRetry.addEventListener('click', ()=>{
+      quizForm.reset();
+      quizScore.textContent = '';
+      toPrelab.disabled = true;
+      toPrelab.onclick = null;
+    });
+
+    // Pre‑Lab: require all answers; allow certificate view; do not show score
+    const preForm = document.getElementById('preForm');
+    const preSubmit = document.getElementById('preSubmit');
+    const preClear = document.getElementById('preClear');
+    const viewCert = document.getElementById('viewCert');
+    const preMsg = document.getElementById('preMsg');
+
+    // Labels map for certificate listing
+    const preLabels = [
+      ['p1_genopheno','Genotype vs phenotype (definitions)'],
+      ['p2','Cat black/brown dominance and brown genotype'],
+      ['p3','Siamese cat genotype'],
+      ['p4','Hairless cat genotype'],
+      ['p5','Wirehair genotypes'],
+      ['p6_gene','PTC tasting gene'],
+      ['p6_fraction','U.S. tasters (approx. %)'],
+      ['p7_freckles','Freckles: genotypes/dominance'],
+      ['p7_widow','Widow’s peak: genotypes/dominance'],
+      ['p7_ear','Attached earlobe: genotypes/dominance'],
+      ['p8_incomplete','Incomplete dominance (definition + example)'],
+      ['p9_polygenic','Polygenic inheritance (definition + example)'],
+      ['p10','ABO dominance: NOT correct statement'],
+      ['p11','AB/O cross: child phenotypes'],
+      ['p12_subunit','Sickle cell: affected hemoglobin subunit'],
+      ['p12_effect','Term for one gene causing multiple effects'],
+      ['p13a','Sickle cell symptom A'],
+      ['p13b','Sickle cell symptom B'],
+      ['p14a','Sickle cell anemia genotype (homozygous)'],
+      ['p14b','Normal hemoglobin genotype (homozygous)'],
+      ['p14c_geno','Sickle cell trait genotype (heterozygous)'],
+      ['p14c_pheno','Sickle cell trait phenotype'],
+      ['p15_males','Fraction of male offspring colorblind'],
+      ['p15_females','Fraction of female offspring carriers']
+    ];
+
+    function prelabComplete(){
+      const name = document.getElementById('studentName').value.trim();
+      const date = document.getElementById('studentDate').value;
+      if(!name || !date) return false;
+      const fd = new FormData(preForm);
+      for(const [key] of preLabels){
+        const val = (fd.get(key) || '').toString().trim();
+        if(!val) return false;
+      }
+      return true;
+    }
+
+    function populateCertificateFromForm(){
+      const name = document.getElementById('studentName').value.trim() || '—';
+      const date = document.getElementById('studentDate').value || '—';
+      document.getElementById('cName').textContent = name;
+      document.getElementById('cDate').textContent = date;
+
+      const fd = new FormData(preForm);
+      const ansList = document.getElementById('cAnswers');
+      ansList.innerHTML = '';
+      preLabels.forEach(([key,label])=>{
+        const li = document.createElement('li');
+        const val = (fd.get(key) || '—').toString().trim() || '—';
+        li.textContent = `${label}: ${val}`;
+        ansList.appendChild(li);
+      });
+    }
+
+    preSubmit.addEventListener('click', ()=>{
+      if(!prelabComplete()){
+        preMsg.innerHTML = `<span style="color: var(--warn)">Please enter your name and date, and answer all Pre‑Lab questions before submitting.</span>`;
+        viewCert.disabled = true;
+        return;
+      }
+      preMsg.innerHTML = `<span style="color: var(--ok)">Pre‑Lab submitted. You can now View Certificate.</span>`;
+      viewCert.disabled = false;
+    });
+
+    viewCert.addEventListener('click', ()=>{
+      if(viewCert.disabled) return;
+      populateCertificateFromForm();
+      showPage(10);
+      // Optional auto-print:
+      // window.print();
+    });
+
+    preClear.addEventListener('click', ()=>{
+      preForm.reset();
+      preMsg.textContent = '';
+      viewCert.disabled = true;
+    });
+
+    // Initialize
+    showPage(0);
+  </script>
+
+
+</body></html>
